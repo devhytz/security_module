@@ -8,9 +8,11 @@ import com.devhytz.security_module.mapper.UserMapper;
 import com.devhytz.security_module.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+
+import com.devhytz.security_module.exception.ApplicationException;
+import com.devhytz.security_module.exception.ErrorCase;
+
 
 import java.util.List;
 
@@ -24,7 +26,7 @@ public class UserService {
     public UserResponseDTO create(CreateUserDTO dto) { 
 
         if (userRepository.existsByEmail(dto.getEmail())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un usuario con este email");
+            throw new ApplicationException(ErrorCase.ALREADY_EXISTS, "Ya existe un usuario con este email");
         }
 
         User user = userMapper.toEntity(dto); // -> Primero pasamos el usuario del DTO (en el que llego) a entidad
@@ -43,7 +45,7 @@ public class UserService {
 
     private User findUser(Long id) { // -> Método de uso interno (solo en la clase service) para hallar un usuario
 
-        return userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+        return userRepository.findById(id).orElseThrow(() -> new ApplicationException(ErrorCase.NOT_FOUND, "Usuario no encontrado con id: " + id));
 
     }
 
@@ -60,7 +62,7 @@ public class UserService {
         User user = findUser(id); // Traemos al usuario
 
         if (userRepository.existsByEmailAndIdNot(dto.getEmail(), id)) { // Verificamos que el nuevo correo no este asignado a alguien más
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "El email pertenece a otro usuario"); 
+            throw new ApplicationException(ErrorCase.ALREADY_EXISTS, "El email pertenece a otro usuario"); 
         }
 
         userMapper.updateEntity(dto, user); // Convertimos el usuario en entidad
@@ -76,4 +78,5 @@ public class UserService {
         userRepository.delete(user);
 
     }
+
 }
