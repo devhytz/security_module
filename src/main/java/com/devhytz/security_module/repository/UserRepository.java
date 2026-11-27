@@ -5,7 +5,14 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository extends JpaRepository<User, Long> { // -> Extiende de JPA que es la interface de Spring Boot
 
-    boolean existsByEmail(String email);
+    // Por defecto al implementar la interface de JPA se obtienen los siguientes métodos:
+    // save() -> Guardar una entidad en la base de datos
+    // findAll() -> Obtener todos los usuarios como entidad
+    // findById() -> Obtener un usuario en especifico como entidad por medio de su id
+    // delete() -> Eliminar un usuario de la base de datos
+    // existsById() -> Verificar si existe un usuario por medio de su id
+
+    boolean existsByEmail(String email); // -> Saber si existe un usuario por medio de su email
                                                                 // Métodos personalizados que sirven por claves en sus nombres
-    boolean existsByEmailAndIdNot(String email, Long id);
+    boolean existsByEmailAndIdNot(String email, Long id); // -> Verifica si existe otro usuario con ese mismo correo electrónico.
 }

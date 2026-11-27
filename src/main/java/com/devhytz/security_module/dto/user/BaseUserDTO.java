@@ -19,6 +19,7 @@ import lombok.Setter;
 
 // * Recordar también que este tipo de DTO son los REQUEST (de entrada), de los cuales
 // se toman los datos que llegan desde el frontend con la solicitud de UPDATE o CREATE
+
 public abstract class BaseUserDTO {
 
     @NotBlank(
