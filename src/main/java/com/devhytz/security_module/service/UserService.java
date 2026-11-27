@@ -3,7 +3,9 @@ package com.devhytz.security_module.service;
 import com.devhytz.security_module.dto.user.CreateUserDTO;
 import com.devhytz.security_module.dto.user.UpdateUserDTO;
 import com.devhytz.security_module.dto.user.UserResponseDTO;
+import com.devhytz.security_module.dto.user.UserSessionsResponseDTO;
 import com.devhytz.security_module.entity.User;
+import com.devhytz.security_module.mapper.SessionMapper;
 import com.devhytz.security_module.mapper.UserMapper;
 import com.devhytz.security_module.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -77,6 +79,12 @@ public class UserService {
         User user = findUser(id); 
         userRepository.delete(user);
 
+    }
+
+    public UserSessionsResponseDTO findByIdAndSessions(Long id) {
+        User user = userRepository.findWithSessionsById(id).orElseThrow(() -> new ApplicationException(ErrorCase.NOT_FOUND,"Usuario no encontrado con id: " + id));
+
+        return userMapper.toSessionsResponseDTO(user);
     }
 
 }

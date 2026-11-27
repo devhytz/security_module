@@ -4,6 +4,7 @@ package com.devhytz.security_module.controller;
 import com.devhytz.security_module.dto.user.CreateUserDTO;
 import com.devhytz.security_module.dto.user.UpdateUserDTO;
 import com.devhytz.security_module.dto.user.UserResponseDTO;
+import com.devhytz.security_module.dto.user.UserSessionsResponseDTO;
 import com.devhytz.security_module.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -43,5 +44,12 @@ public class UserController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         userService.delete(id);
+    }
+
+    @GetMapping("/{id}/detail-with-sessions")
+    public UserSessionsResponseDTO findByIdAndSessions(@PathVariable Long id) {
+
+        return userService.findByIdAndSessions(id);
+        
     }
 }

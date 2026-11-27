@@ -3,8 +3,11 @@ package com.devhytz.security_module.mapper;
 import com.devhytz.security_module.dto.user.CreateUserDTO;
 import com.devhytz.security_module.dto.user.UpdateUserDTO;
 import com.devhytz.security_module.dto.user.UserResponseDTO;
+import com.devhytz.security_module.dto.user.UserSessionsResponseDTO;
 import com.devhytz.security_module.entity.User;
 import org.springframework.stereotype.Component;
+
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
@@ -14,7 +17,10 @@ import java.util.List;
 // se convierte en entidad para guardarlos en la base de datos y dto para mostrarlos a otro microservicio.
 
 @Component
+@RequiredArgsConstructor 
 public class UserMapper {
+
+    private final SessionMapper sessionMapper;
 
     public User toEntity(CreateUserDTO dto) { // -> Conversión del DTO a ENTITY
         User user = new User(); // crea un nuevo usuario vacio
@@ -47,5 +53,15 @@ public class UserMapper {
         return users.stream()
                 .map(this::toResponseDTO)   // Lo que hace es que le quita la contraseña a los usuarios para poderlos listar sin peligro
                 .toList();
+    }
+
+    public UserSessionsResponseDTO toSessionsResponseDTO(User user){
+
+        return new UserSessionsResponseDTO(
+            user.getId(),
+            user.getName(),
+            user.getEmail(),
+            sessionMapper.toResponseDTOList(user.getSessions())
+        );
     }
 }
