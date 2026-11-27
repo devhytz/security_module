@@ -31,4 +31,12 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Session> sessions = new ArrayList<>();
 
+    // Lista de roles traido de la relación intermedia UserRole
+    // User N - N Role
+    //        |
+    //     UserRole
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    private List<UserRole> userRoles = new ArrayList<>();
+
 }
