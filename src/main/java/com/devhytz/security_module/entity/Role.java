@@ -33,4 +33,9 @@ public class Role {
     @OneToMany(mappedBy = "role", fetch = FetchType.LAZY)
     private List<UserRole> userRoles = new ArrayList<>();
 
+    // Relación con permission
+
+    @OneToMany(mappedBy = "role", fetch = FetchType.LAZY)
+    private List<RolePermission> rolePermissions = new ArrayList<>();
+
 }

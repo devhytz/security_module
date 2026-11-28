@@ -58,7 +58,7 @@ public class JwtConfig {
 
         NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(jwtSecretKey).macAlgorithm(MacAlgorithm.HS256).build();
 
-        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer("ms-security"));
+        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer("security_module"));
 
         return decoder;
     }

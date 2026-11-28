@@ -10,9 +10,16 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+import com.devhytz.security_module.authorization.DynamicAuthorizationManager;
+
+import lombok.RequiredArgsConstructor;
+
 
 @Configuration
+@RequiredArgsConstructor
 public class SecurityConfig {
+
+    private final DynamicAuthorizationManager dynamicAuthorizationManager;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -30,7 +37,7 @@ public class SecurityConfig {
             // sessionManagement STATELESS quiere decir que el servidor no necesita mantener una sesion HTTP
             // para cada usuario, sino que el cliente envia su JWT en cada peticion protegida
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth -> auth.requestMatchers("/auth/login").permitAll().anyRequest().authenticated())
+            .authorizeHttpRequests(auth -> auth.requestMatchers("/auth/login").permitAll().anyRequest().access(dynamicAuthorizationManager))
 
             // Esta configuración es equivalente conceptualmente a decir que todas
             // las peticiones estan permitidas

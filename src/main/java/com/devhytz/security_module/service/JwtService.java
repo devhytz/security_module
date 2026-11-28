@@ -20,7 +20,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class JwtService {
 
-    private static final Duration TOKEN_DURATION = Duration.ofMinutes(1);
+    private static final Duration TOKEN_DURATION = Duration.ofMinutes(40);
 
     private final JwtEncoder jwtEncoder;
 
