@@ -1,11 +1,15 @@
 package com.devhytz.security_module.config;
 
+import org.springframework.security.config.Customizer;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+
 
 @Configuration
 public class SecurityConfig {
@@ -22,7 +26,11 @@ public class SecurityConfig {
 
         // CSRF es una protección contra determinados ataques que utilizan peticiones realizadas desde el navegador de un usuario
         http.csrf(csrf -> csrf.disable()) // -> http es un objeto de security
-            .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+            
+            // sessionManagement STATELESS quiere decir que el servidor no necesita mantener una sesion HTTP
+            // para cada usuario, sino que el cliente envia su JWT en cada peticion protegida
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(auth -> auth.requestMatchers("/auth/login").permitAll().anyRequest().authenticated())
 
             // Esta configuración es equivalente conceptualmente a decir que todas
             // las peticiones estan permitidas
@@ -32,6 +40,11 @@ public class SecurityConfig {
             //.anyRequest().authenticated()
             //) -> quiere decir que se permite acceso al auth para todos
             // pero para los demas endpoints deben estar autenticados
+
+            // Activa la autenticación mediante JWT
+            // permite que el backend reciba tokens JWT y los valide automaticamente
+            // antes de permitir el acceso a los endpoints protegidos
+            .oauth2ResourceServer(resourceServer -> resourceServer.jwt(Customizer.withDefaults()));
 
         return http.build();
 
