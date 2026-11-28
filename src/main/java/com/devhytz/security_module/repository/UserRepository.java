@@ -22,4 +22,6 @@ public interface UserRepository extends JpaRepository<User, Long> { // -> Extien
 
     @EntityGraph(attributePaths = {"sessions"})
     Optional<User> findWithSessionsById(Long id);
+
+    Optional<User> findByEmail(String email);
 }

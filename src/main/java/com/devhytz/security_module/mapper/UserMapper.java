@@ -22,14 +22,19 @@ public class UserMapper {
 
     private final SessionMapper sessionMapper;
 
-    public User toEntity(CreateUserDTO dto) { // -> Conversión del DTO a ENTITY
+    public User toEntity(CreateUserDTO dto, String encodedPassword) { // -> Conversión del DTO a ENTITY
         User user = new User(); // crea un nuevo usuario vacio
 
         user.setName(dto.getName());
         user.setEmail(dto.getEmail());        // Llena ese usuario vacio con los atributos que toma del DTO
-        user.setPassword(dto.getPassword());
+        user.setPassword(encodedPassword);
 
         return user;
+    }
+
+    public void updateBasicData(UpdateUserDTO dto, User user) {
+        user.setName(dto.getName());
+        user.setEmail(dto.getEmail());
     }
 
     public void updateEntity(UpdateUserDTO dto, User user) { // -> Conversión del UpdateDTO a User (en el service se emplea y se ve mejor su uso)
