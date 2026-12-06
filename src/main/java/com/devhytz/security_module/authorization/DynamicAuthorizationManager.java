@@ -22,8 +22,14 @@ public class DynamicAuthorizationManager implements AuthorizationManager<Request
 
     private final PermissionService permissionService;
 
+    // El context basicamente es la petición que se desea hacer, la url y el método
+
     @Override
-    public AuthorizationResult authorize(Supplier<? extends Authentication> authenticationSupplier,RequestAuthorizationContext context) {
+    public AuthorizationResult authorize(Supplier<? extends Authentication> authenticationSupplier, RequestAuthorizationContext context) {
+
+        // El authenticationSupplier es un caja que se abre y se saca un objeto
+        // en el cual se obtiene el usuario de la petición
+        // entonces por ejemplo se obtiene .isAuthenticated -> Spring considera si esta autenticado o no (true o false)
 
         Authentication authentication = authenticationSupplier.get();
 

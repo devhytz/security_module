@@ -37,6 +37,7 @@ public class SecurityConfig {
             // sessionManagement STATELESS quiere decir que el servidor no necesita mantener una sesion HTTP
             // para cada usuario, sino que el cliente envia su JWT en cada peticion protegida
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            
             .authorizeHttpRequests(auth -> auth.requestMatchers("/auth/login").permitAll().anyRequest().access(dynamicAuthorizationManager))
 
             // Esta configuración es equivalente conceptualmente a decir que todas

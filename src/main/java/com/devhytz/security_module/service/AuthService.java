@@ -20,7 +20,11 @@ public class AuthService {
 
     public AuthResponseDTO login(LoginRequestDTO dto) {
 
+        // Trae al usuario por medio del email, sino devuelve unauthorized
+
         User user = userRepository.findByEmail(dto.getEmail()).orElseThrow(this::unauthorized);
+
+        // Valida si las contraseñas son las mismas
 
         boolean validPassword = passwordEncoder.matches(dto.getPassword(), user.getPassword());
 
