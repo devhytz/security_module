@@ -24,9 +24,6 @@ public class Session {
     @Column(nullable = false)
     private LocalDateTime expiration;
 
-    @Column(name = "code_2fa", length = 10)
-    private String code2FA;
-
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
