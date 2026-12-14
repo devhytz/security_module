@@ -61,6 +61,7 @@ public class JwtService {
         );
 
         return new AuthResponseDTO(
+                false,
                 jwt.getTokenValue(),
                 "Bearer",   // -> Se devuelve todo construido
                 expiresAt

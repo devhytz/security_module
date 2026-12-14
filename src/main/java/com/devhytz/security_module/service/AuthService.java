@@ -1,5 +1,7 @@
 package com.devhytz.security_module.service;
 
+import com.devhytz.security_module.dto.Otp.OtpRequestDTO;
+import com.devhytz.security_module.dto.Otp.OtpResponseDTO;
 import com.devhytz.security_module.dto.auth.AuthResponseDTO;
 import com.devhytz.security_module.dto.auth.LoginRequestDTO;
 import com.devhytz.security_module.entity.User;
@@ -21,9 +23,22 @@ public class AuthService {
 
     public AuthResponseDTO login(LoginRequestDTO dto) {
 
+
         // Trae al usuario por medio del email, sino devuelve unauthorized
 
         User user = userRepository.findByEmail(dto.getEmail()).orElseThrow(this::unauthorized);
+
+        if (user.isTwoFactorEnabled()) {
+
+            boolean validPassword = passwordEncoder.matches(dto.getPassword(), user.getPassword());
+
+            if (!validPassword) {
+                throw unauthorized();
+            }
+
+            otpService.assignOtp(user);
+            return new AuthResponseDTO(true,null,null, null);
+        }
 
         // Valida si las contraseñas son las mismas
 
@@ -38,6 +53,17 @@ public class AuthService {
 
     private ApplicationException unauthorized() {
             return new ApplicationException(ErrorCase.UNAUTHORIZED, "Credenciales incorrectas");
+    }
+
+    public AuthResponseDTO twoFactorValidate(OtpRequestDTO dto) {
+
+        OtpResponseDTO response = otpService.verifyOtp(dto);
+
+        if (!response.verified()) {
+            throw new ApplicationException(ErrorCase.UNAUTHORIZED, response.message());
+        }
+
+        return jwtService.generateToken(dto.user());
     }
     
 }

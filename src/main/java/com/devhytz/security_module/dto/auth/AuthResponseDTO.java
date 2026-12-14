@@ -4,6 +4,7 @@ import java.time.Instant;
 
 public record AuthResponseDTO(
 
+        boolean requiresTwoFactor,
         String accessToken,
         String tokenType,
         Instant expiresAt) {
