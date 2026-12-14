@@ -23,7 +23,7 @@ public class Session {
 
     @Column(nullable = false)
     private LocalDateTime expiration;
-
+    
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;

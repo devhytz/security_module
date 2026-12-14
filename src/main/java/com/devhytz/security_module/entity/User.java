@@ -39,4 +39,10 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     private List<UserRole> userRoles = new ArrayList<>();
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    private List<Otp> otps = new ArrayList<>();
+
+    @Column(nullable = false)
+    private boolean twoFactorEnabled = false;
+
 }

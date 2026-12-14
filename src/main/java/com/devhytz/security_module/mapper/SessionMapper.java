@@ -15,7 +15,6 @@ public class SessionMapper {
         Session session = new Session();
         session.setToken(dto.getToken());
         session.setExpiration(dto.getExpiration());
-        session.setCode2FA(dto.getCode2FA());
 
         return session;
 
@@ -25,7 +24,6 @@ public class SessionMapper {
 
         session.setToken(dto.getToken());
         session.setExpiration(dto.getExpiration());
-        session.setCode2FA(dto.getCode2FA());
 
     }
 
@@ -34,8 +32,7 @@ public class SessionMapper {
         return new SessionResponseDTO(
                 session.getId(),
                 session.getToken(),
-                session.getExpiration(),
-                session.getCode2FA()
+                session.getExpiration()
         );
 
     }
