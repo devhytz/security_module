@@ -4,9 +4,13 @@ import com.devhytz.security_module.dto.Otp.OtpRequestDTO;
 import com.devhytz.security_module.dto.Otp.OtpResponseDTO;
 import com.devhytz.security_module.dto.auth.AuthResponseDTO;
 import com.devhytz.security_module.dto.auth.LoginRequestDTO;
+import com.devhytz.security_module.dto.user.CreateUserDTO;
+import com.devhytz.security_module.dto.user.UserResponseDTO;
 import com.devhytz.security_module.entity.User;
 import com.devhytz.security_module.exception.ApplicationException;
 import com.devhytz.security_module.exception.ErrorCase;
+import com.devhytz.security_module.interfaces.MessageSender;
+import com.devhytz.security_module.mapper.UserMapper;
 import com.devhytz.security_module.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -20,6 +24,21 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final OtpService otpService;
+    private final MessageSender messageSender;
+    private final OtpNotificationService otpNotificationService;
+    private final UserService userService;
+    private final UserMapper userMapper;
+
+
+    public AuthResponseDTO register(CreateUserDTO dto) {
+
+        userService.create(dto);
+
+        User user = userRepository.findByEmail(dto.getEmail()).orElseThrow(this::unauthorized);
+
+        return jwtService.generateToken(user);
+    }
+
 
     public AuthResponseDTO login(LoginRequestDTO dto) {
 
@@ -36,7 +55,10 @@ public class AuthService {
                 throw unauthorized();
             }
 
-            otpService.assignOtp(user);
+            String otp = otpService.assignOtp(user);
+            otpNotificationService.sendOtp(dto.getEmail(), otp);
+
+
             return new AuthResponseDTO(true,null,null, null);
         }
 

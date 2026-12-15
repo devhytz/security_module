@@ -4,7 +4,6 @@ import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
-import java.util.Base64;
 import java.util.HexFormat;
 
 import javax.crypto.Mac;
@@ -34,7 +33,6 @@ public class OtpService {
     private final OtpRepository otpRepository;
     // Esto para no tener que crear el bean
     private final SecureRandom secureRandom = new SecureRandom();
-    private final JwtService jwtService;
 
 
     // Generamos el código
@@ -65,7 +63,7 @@ public class OtpService {
     }
 
     @Transactional(noRollbackFor = ApplicationException.class)
-    public void assignOtp(User user) {
+    public String assignOtp(User user) {
 
         String codeUnHashed = generateOtp();
         String codeHashed = hmacSha256(codeUnHashed);
@@ -78,6 +76,8 @@ public class OtpService {
         otpNew.setExpiration(LocalDateTime.now().plusSeconds(90)); // Expira a los 90 segundos
 
         otpRepository.save(otpNew);
+
+        return codeUnHashed;
 
         // esperando lógica para enviarlo
     }

@@ -28,6 +28,7 @@ public class UserMapper {
         user.setName(dto.getName());
         user.setEmail(dto.getEmail());        // Llena ese usuario vacio con los atributos que toma del DTO
         user.setPassword(encodedPassword);
+        user.setTwoFactorEnabled(dto.isTwoFactorEnabled());
 
         return user;
     }
@@ -50,7 +51,8 @@ public class UserMapper {
         return new UserResponseDTO(
                 user.getId(),
                 user.getName(),         // Se contruye el UserResponseDTO con los atributos del usuario pasado como arguento
-                user.getEmail()
+                user.getEmail(),
+                user.isTwoFactorEnabled()
         );
     }
 
