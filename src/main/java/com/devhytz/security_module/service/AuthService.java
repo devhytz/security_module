@@ -62,7 +62,7 @@ public class AuthService {
             return new AuthResponseDTO(true,null,null, null);
         }
 
-        // Valida si las contraseñas son las mismas
+        // Válida si las contraseñas son las mismas
 
         boolean validPassword = passwordEncoder.matches(dto.getPassword(), user.getPassword());
 
